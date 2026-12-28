@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Look · Joshua Sekyere Cobblah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e29;background:#faf9f2;font:17px/1.55 Arial,sans-serif}main,header,footer{width:min(1100px,90%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:22px 0;font-size:14px;border-bottom:1px solid #c9cdc0}header b{font-size:17px;display:flex;align-items:center;gap:12px}i{display:inline-block;width:32px;height:32px;background:repeating-radial-gradient(circle at bottom left,#17604c 0 4px,transparent 4px 7px);border-radius:0 100% 0 0}article{display:grid;grid-template-columns: .89fr 1.11fr;gap:6%;padding:62px 0;align-items:center}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(54px,6vw,83px)/1.01 Georgia;letter-spacing:-.055em;margin:21px 0}em{color:#17715a}p{margin:14px 0;color:#40554d}small{font:bold 12px/1.45 monospace;letter-spacing:1.3px;text-transform:uppercase}a{color:inherit;text-underline-offset:5px}article a{display:inline-block;margin-top:15px;font-weight:bold;font-size:15px}
+aside{background:#103f35;color:white;padding:clamp(20px,3vw,38px);border-radius:24px;box-shadow:0 7px 0 #c6dec7}aside small{color:#d4f292}button{font:inherit;cursor:pointer;border:0;color:inherit}#reset{background:transparent;font-size:14px;text-decoration:underline;text-underline-offset:4px}h3{font-size:23px;line-height:1.24;letter-spacing:-.5px;margin:24px 0 18px}#bars{border-block:1px solid #ffffff35;padding:7px 0 21px;font-size:14px}.bar{height:23px;background:#40655d;margin-top:6px;border-radius:4px;overflow:hidden}.bar div{height:100%;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 2px),#103f35 calc(10% - 2px) 10%),linear-gradient(to right,var(--c) var(--w),transparent var(--w))}#bars .row{margin-top:12px}#choices{display:grid;gap:8px}#choices button,#next{padding:12px 14px;border-radius:10px;background:#ffffff0c;border:1px solid #ffffff55;text-align:left;font-size:16px}#choices button:hover,#choices .picked,#next{color:#103f35;background:#d4f292}#reply{font-size:16px;color:#fff;margin:12px 0}#next{font-weight:bold}section{border-top:1px solid #c9cdc0;padding:40px 0}h2{font-size:44px;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}.grid h3{font:normal 26px Georgia}.grid p{font-size:16px}footer{border-top:1px solid #c9cdc0;border-bottom:0}button:focus-visible{outline:3px solid orange}
+@media(max-width:800px){article,.grid{grid-template-columns:1fr;gap:20px}article{padding:30px 0}header{font-size:12px}header b{font-size:14px}header span{text-align:right}h1{font-size:50px}h2{font-size:36px}.grid h3{margin:10px 0}article a{margin:0}footer{flex-wrap:wrap}}
+</style>
+<header><b><i></i> Second Look</b><span>OpenSesame · AI Internship 2027</span></header>
+<main><article><div><small>Joshua Sekyere Cobblah</small><h1>What can a<br><em>wrong answer</em><br>teach us?</h1>
+<p>As a math tutor, I want to know how a student got their answer. Two people can miss the same question and need completely different hints.</p>
+<p>Try this one-minute lesson. You’re briefing a manager on training results. Pick an answer and see how the explanation changes.</p>
+<a href="#story">Why I built this ↓</a></div>
+<aside aria-label="Interactive lesson"><div class="row"><small id="step"></small><button id="reset">↻ Restart</button></div>
+<h3 id="question"></h3><div id="bars"></div><h3 id="ask"></h3><div id="choices"></div><div aria-live="polite"><div id="reply"></div></div><button id="next" hidden></button></aside></article>
+<section id="story"><small>Behind the lesson</small><h2>From tutoring to workplace learning</h2>
+<div class="grid"><div><h3>Why OpenSesame</h3><p>I study computer science and minor in mathematics at Towson University. I want to build software that helps people learn on the job. On the Workforce Reinvention team, I’d love to sit with a sales or finance team, find a recurring reporting mistake and turn it into a practice exercise they can use before their next meeting.</p></div>
+<div><h3>What I bring</h3><p>At Kumon, I built a platform for over 100 math and reading lessons and automated curriculum imports. On Towson’s 988 research project, I evaluated language classifiers and studied their errors. I’d bring both habits to OpenSesame by making lessons easier to produce and checking where learners still get stuck.</p></div>
+<div><h3>How AI helped</h3><p>I used ChatGPT to draft the scenarios, write the code and generate feedback for different mistakes. The math stays in JavaScript, so every explanation can be checked before a learner sees it. No live model runs here.</p><p>What excites me is how quickly a tutor can create a new example for a specific learner. I’d test that idea by comparing second-question accuracy after a tailored hint versus a simple “try again.”</p></div></div></section></main>
+<footer>Joshua Sekyere Cobblah <span>Independent project · Fictional training data</span></footer>
+<script>
+const el=id=>document.getElementById(id);
+let round;
+function render(n){
+ round=n;
+ const [a,b]=n?[50,70]:[40,60],d=b-a,r=d*100/a;
+ el('step').textContent=n?'02 / 02   ·   Try a new example':'01 / 02   ·   Read the report';
+ el('question').textContent=n?'A second team finished its onboarding course.':'More employees finished training this month.';
+ el('bars').innerHTML=[a,b].map((v,i)=>'<div class="row"><span>'+['Last month','This month'][i]+'</span><b>'+v+'% completed</b></div><div class="bar"><div style="--w:'+v+'%;--c:'+(i?'#d4f292':'#89d3c8')+'"></div></div>').join('');
+ el('ask').textContent='What was the relative increase in the completion rate?';
+ el('choices').replaceChildren();el('reply').textContent='';el('next').hidden=true;
+ for(const v of (n?[r,b,d]:[d,r,b])){
+ const btn=document.createElement('button');btn.textContent=v+'%';btn.setAttribute('aria-pressed','false');
+ btn.onclick=()=>{
+ for(const item of el('choices').children){item.classList.toggle('picked',item===btn);item.setAttribute('aria-pressed',item===btn)}
+ el('reply').textContent=v===d?'You found the gap in percentage points. How big is that gap compared with the starting rate? Divide '+d+' by '+a+' and try again.':v===b?'That’s this month’s completion rate. First subtract last month’s rate, then compare that gain with the starting rate.':'Exactly. The rate rose '+d+' percentage points. Dividing '+d+' by the starting rate of '+a+' gives a '+r+'% relative increase.'+(n?' Same gap, different starting point. That’s why the first team grew faster.':'');
+ el('next').hidden=v!==r;el('next').textContent=n?'Practice again ↻':'Try another team →';
+ };el('choices').append(btn)}
+}
+el('next').onclick=()=>{render(1-round);el('choices').firstChild.focus()};el('reset').onclick=()=>render(0);render(0)
+</script></html>
